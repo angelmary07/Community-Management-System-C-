@@ -1,0 +1,113 @@
+#include <iostream>
+
+using namespace std;
+
+class Resident
+{
+public:
+    string name;
+    int apartmentNumber;
+    string contactInfo;
+    string email;
+
+    void assignValues(string n = "DefaultName", int apt = 0, string contact = "0000000000", string mail = "default@email.com")
+    {
+        cout << "\n--- Enter Resident Details ---" << endl;
+        cout << "Enter Resident's Name : ";
+        cin >> name;
+
+        cout << "Enter Apartment Number: ";
+        cin >> apartmentNumber;
+
+        cout << "Enter Contact Info : ";
+        cin >> contactInfo;
+
+        cout << "Enter Email Address : ";
+        cin >> email;
+
+        cout << "Resident details assigned successfully!\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Resident Details ---" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Apartment Number: " << apartmentNumber << endl;
+        cout << "Contact Info: " << contactInfo << endl;
+        cout << "Email: " << email << endl;
+    }
+};
+
+int main()
+{
+    Resident residents[100];
+    int totalResidents = 0;
+    int choice;
+
+    do
+    {
+        cout << "\n====== Resident Management ======" << endl;
+        cout << "1. Add Resident Details" << endl;
+        cout << "2. Display All Residents" << endl;
+        cout << "3. Search by Apartment Number" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            residents[totalResidents].assignValues(); // 🪄 Uses defaults if needed
+            totalResidents++;
+        }
+
+        else if (choice == 2)
+        {
+            if (totalResidents == 0)
+            {
+                cout << "No residents found.\n";
+            }
+            else
+            {
+                for (int i = 0; i < totalResidents; i++)
+                {
+                    residents[i].display();
+                }
+            }
+        }
+
+        else if (choice == 3)
+        {
+            int searchNumber, i;
+            cout << "Enter apartment number to search: ";
+            cin >> searchNumber;
+
+            for (i = 0; i < totalResidents; i++)
+            {
+                if (residents[i].apartmentNumber == searchNumber)
+                {
+                    residents[i].display();
+                    break;
+                }
+            }
+
+            if (i == totalResidents)
+            {
+                cout << "Resident not found.\n";
+            }
+        }
+
+        else if (choice == 4)
+        {
+            cout << "Exiting... Goodbye!\n";
+        }
+
+        else
+        {
+            cout << "Invalid choice! Try again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+

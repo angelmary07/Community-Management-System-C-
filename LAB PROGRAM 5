@@ -1,0 +1,207 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class community {
+    string complaint;
+    static int totalFeesCollected;
+public:
+    string residentname;
+    int apartmentno;
+    string contactno;
+    string email;
+    
+    community() {
+        residentname = "NIL";
+        apartmentno = -1;
+        contactno = "NIL";
+        email = "NIL";
+        complaint = "No complaints";
+        cout << "Default constructor called. New empty resident profile created.\n";
+    }
+    
+    community(string name, int apt, string contact, string mail, string comp) {
+        residentname = name;
+        apartmentno = apt;
+        contactno = contact;
+        email = mail;
+        complaint = comp;
+        cout << "Parameterized Constructor called. Resident profile created.\n";
+    }
+    
+    community(const community &obj) {
+        residentname = obj.residentname;
+        apartmentno = obj.apartmentno;
+        contactno = obj.contactno;
+        email = obj.email;
+        complaint = obj.complaint;
+        cout << "Copy Constructor called. Resident profile duplicated.\n";
+    }
+
+    void assignvalues(string name = "NIL", int apt = -1, string contact = "NIL", string mail = "NIL") {
+        cin.ignore();
+        cout << "Enter Name: ";
+        getline(cin, residentname);
+        if (residentname == "") residentname = name;
+
+        cout << "Enter Apartment No.: ";
+        cin >> apartmentno;
+        if (apartmentno <= 0) apartmentno = apt;
+
+        cout << "Enter Contact No.: ";
+        cin >> contactno;
+        if (contactno == "") contactno = contact;
+
+        cin.ignore();
+        cout << "Enter Email: ";
+        getline(cin, email);
+        if (email == "") email = mail;
+    }
+
+    void displaydetails() {
+        cout << "\n--- Resident Details ---\n";
+        cout << "Name: " << residentname << endl;
+        cout << "Apartment No: " << apartmentno << endl;
+        cout << "Contact No: " << contactno << endl;
+        cout << "Email: " << email << endl;
+    }
+
+    void registercomplaint() {
+        cin.ignore();
+        cout << "Enter your complaint: ";
+        getline(cin, complaint);
+    }
+
+    void payFee(int amount) {
+        totalFeesCollected += amount;
+        cout << "Fee of " << amount << " paid successfully.\n";
+    }
+
+    static void showTotalFee() {
+        cout << "Total Fees Collected: " << totalFeesCollected << endl;
+    }
+
+    bool matchName(string name) {
+        return residentname == name;
+    }
+
+    friend void displaycomplaint(community c);
+};
+
+int community::totalFeesCollected = 0;
+
+void displaycomplaint(community c) {
+    cout << "\nComplaint: " << c.complaint << endl;
+}
+
+int main() {
+    community residents[100];
+    int totalresidents = 0, choice;
+
+    do {
+        cout << "\nCOMMUNITY MANAGEMENT SYSTEM\n";
+        cout << "1. Register Residents\n";
+        cout << "2. Display All Details\n";
+        cout << "3. File a Complaint\n";
+        cout << "4. View Complaint\n";
+        cout << "5. Search by Name\n";
+        cout << "6. Pay Maintenance Fee\n";
+        cout << "7. Show Total Fee Collected\n";
+        cout << "8. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                cout << "How many residents to register? ";
+                cin >> totalresidents;
+                for (int i = 0; i < totalresidents; i++) {
+                    cout << "\nResident " << i + 1 << ":\n";
+                    residents[i].assignvalues();
+                }
+                break;
+            }
+            case 2:
+                for (int i = 0; i < totalresidents; i++) {
+                    residents[i].displaydetails();
+                }
+                break;
+            case 3: {
+                int apt;
+                cout << "Enter Apartment No. to file complaint: ";
+                cin >> apt;
+                bool found = false;
+                for (int i = 0; i < totalresidents; i++) {
+                    if (residents[i].apartmentno == apt) {
+                        residents[i].registercomplaint();
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) cout << "Resident not found.\n";
+                break;
+            }
+            case 4: {
+                int apt;
+                cout << "Enter Apartment No. to view complaint: ";
+                cin >> apt;
+                bool found = false;
+                for (int i = 0; i < totalresidents; i++) {
+                    if (residents[i].apartmentno == apt) {
+                        displaycomplaint(residents[i]);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) cout << "Resident not found.\n";
+                break;
+            }
+            case 5: {
+                cin.ignore();
+                string searchname;
+                cout << "Enter name to search: ";
+                getline(cin, searchname);
+                bool found = false;
+                for (int i = 0; i < totalresidents; i++) {
+                    if (residents[i].matchName(searchname)) {
+                        residents[i].displaydetails();
+                        found = true;
+                    }
+                }
+                if (!found) cout << "Name not found.\n";
+                break;
+            }
+            case 6: {
+                int apt, fee;
+                cout << "Enter Apartment No. to pay fee: ";
+                cin >> apt;
+                bool found = false;
+                for (int i = 0; i < totalresidents; i++) {
+                    if (residents[i].apartmentno == apt) {
+                        cout << "Enter fee amount: ";
+                        cin >> fee;
+                        residents[i].payFee(fee);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) cout << "Resident not found.\n";
+                break;
+            }
+            case 7:
+                community::showTotalFee();
+                break;
+            case 8:
+                cout << "Exiting...\n";
+                break;
+            default:
+                cout << "Invalid choice!\n";
+        }
+    } while (choice != 8);
+
+    return 0;
+}
+
+
+
+

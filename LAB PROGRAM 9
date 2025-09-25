@@ -1,0 +1,338 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Maintenance{
+public:
+    void requestMaintenance(string issue){
+        cout<<"Maintenance Request: "<<issue<<" received.\n";
+    }
+};
+
+class Security{
+public:
+    void logVisitor(string visitor){
+        cout<<"Visitor "<<visitor<<" has been logged at security gate.\n";
+    }
+};
+
+class community:public Maintenance,public Security{
+    string complaint,facility;
+    static int totalFeesCollected;
+
+public:
+    string residentname;
+    int apartmentno;
+    string contactno;
+    string email;
+    int rooms;
+
+    community(){
+        residentname="NIL";
+        apartmentno=-1;
+        contactno="NIL";
+        email="NIL";
+        complaint="No complaints";
+        facility="None";
+        rooms=0;
+    }
+
+    community(string name,int apt,string contact,string mail,string comp,int r=0){
+        residentname=name;
+        apartmentno=apt;
+        contactno=contact;
+        email=mail;
+        complaint=comp;
+        facility="None";
+        rooms=r;
+    }
+
+    community(const community &obj){
+        residentname=obj.residentname;
+        apartmentno=obj.apartmentno;
+        contactno=obj.contactno;
+        email=obj.email;
+        complaint=obj.complaint;
+        facility=obj.facility;
+        rooms=obj.rooms;
+    }
+
+    void assignvalues(){
+        cin.ignore();
+        cout<<"Enter Resident Name: ";
+        getline(cin,residentname);
+        cout<<"Enter Apartment Number: ";
+        cin>>apartmentno;
+        cin.ignore();
+        cout<<"Enter Contact Number: ";
+        getline(cin,contactno);
+        cout<<"Enter Email: ";
+        getline(cin,email);
+        cout<<"Enter Complaint: ";
+        getline(cin,complaint);
+        cout<<"Enter Number of Rooms: ";
+        cin>>rooms;
+    }
+
+    void displaydetails(){
+        cout<<"\nResident Name: "<<residentname<<"\nApartment No.: ";
+        if(apartmentno==0) cout<<"Merged";
+        else if(apartmentno==-1) cout<<"NIL";
+        else cout<<apartmentno;
+        cout<<"\nContact No.: "<<contactno
+            <<"\nEmail: "<<email
+            <<"\nComplaint: "<<complaint
+            <<"\nFacility: "<<facility
+            <<"\nRooms: "<<rooms<<"\n";
+    }
+
+    void bookfacility(string f){
+        facility=f;
+        cout<<"Facility "<<facility<<" booked successfully.\n";
+    }
+
+    static void collectFees(int amount){
+        totalFeesCollected+=amount;
+    }
+
+    static void showTotalFees(){
+        cout<<"Total Fees Collected: "<<totalFeesCollected<<endl;
+    }
+
+    community operator++(){
+        int add;
+        cout<<"Resident "<<residentname<<", current rooms: "<<rooms<<endl;
+        cout<<"How many more rooms do you want to add? ";
+        cin>>add;
+        rooms+=add;
+        cout<<residentname<<" now has "<<rooms<<" rooms.\n";
+        return *this;
+    }
+
+    community operator--(){
+        int remove;
+        cout<<"Resident "<<residentname<<", current rooms: "<<rooms<<endl;
+        cout<<"How many rooms do you want to remove? ";
+        cin>>remove;
+        rooms-=remove;
+        if(rooms<0) rooms=0;
+        cout<<residentname<<" now has "<<rooms<<" rooms.\n";
+        return *this;
+    }
+
+    community operator+(const community &obj) const{
+        community temp;
+        temp.residentname=residentname+" & "+obj.residentname;
+        temp.apartmentno=0;
+        string ccontact=contactno;
+        if(ccontact=="NIL") ccontact=obj.contactno;
+        else if(obj.contactno!="NIL") ccontact+=" | "+obj.contactno;
+        string cemail=email;
+        if(cemail=="NIL") cemail=obj.email;
+        else if(obj.email!="NIL") cemail+=" | "+obj.email;
+        string ccomplaint=complaint;
+        if(ccomplaint=="No complaints") ccomplaint=obj.complaint;
+        else if(obj.complaint!="No complaints") ccomplaint+=" | "+obj.complaint;
+        string cfacility=facility;
+        if(cfacility=="None") cfacility=obj.facility;
+        else if(obj.facility!="None") cfacility+=" & "+obj.facility;
+        if(ccontact.empty()) ccontact="N/A";
+        if(cemail.empty()) cemail="N/A";
+        if(ccomplaint.empty()) ccomplaint="No complaints";
+        if(cfacility.empty()) cfacility="None";
+        temp.contactno=ccontact;
+        temp.email=cemail;
+        temp.complaint=ccomplaint;
+        temp.facility=cfacility;
+        temp.rooms=rooms+obj.rooms;
+        return temp;
+    }
+
+    community operator-(const community &obj) const{
+        community temp;
+        temp.rooms=rooms-obj.rooms;
+        if(temp.rooms<0) temp.rooms=-temp.rooms;
+        return temp;
+    }
+};
+
+int community::totalFeesCollected=0;
+
+int main(){
+    int choice,n=0;
+    community residents[50];
+
+    do{
+        cout<<"\n--- Community Management Menu ---\n";
+        cout<<"1. Add Resident\n";
+        cout<<"2. Display Resident Details\n";
+        cout<<"3. Book Facility\n";
+        cout<<"4. Collect Fees\n";
+        cout<<"5. Show Total Fees\n";
+        cout<<"6. Combine Two Residents (+ operator)\n";
+        cout<<"7. Compare Two Residents (- operator)\n";
+        cout<<"8. Maintenance Request\n";
+        cout<<"9. Visitor Log\n";
+        cout<<"11. Add More Rooms (++ operator)\n";
+        cout<<"12. Reduce Rooms (-- operator)\n";
+        cout<<"0. Exit\n";
+        cout<<"Enter your choice: ";
+        cin>>choice;
+
+        switch(choice){
+            case 1:
+                if(n<50){
+                    residents[n].assignvalues();
+                    n++;
+                }else cout<<"Resident list full.\n";
+                break;
+
+            case 2:
+                for(int i=0;i<n;i++) residents[i].displaydetails();
+                break;
+
+            case 3:{
+                int apt;
+                string fac;
+                cout<<"Enter Apartment No.: ";
+                cin>>apt;
+                cin.ignore();
+                cout<<"Enter Facility to Book: ";
+                getline(cin,fac);
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt) residents[i].bookfacility(fac);
+                }
+                break;
+            }
+
+            case 4:{
+                int amount;
+                cout<<"Enter Fee Amount: ";
+                cin>>amount;
+                community::collectFees(amount);
+                break;
+            }
+
+            case 5:
+                community::showTotalFees();
+                break;
+
+            case 6:{
+                int apt1,apt2;
+                cout<<"Enter Apartment No. of first resident: ";
+                cin>>apt1;
+                cout<<"Enter Apartment No. of second resident: ";
+                cin>>apt2;
+                int idx1=-1,idx2=-1;
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt1) idx1=i;
+                    if(residents[i].apartmentno==apt2) idx2=i;
+                }
+                if(idx1!=-1 && idx2!=-1){
+                    community combined=residents[idx1]+residents[idx2];
+                    cout<<"\n--- Combined Resident Info ---\n";
+                    combined.displaydetails();
+                    cout<<"Save combined as new resident? (y/n): ";
+                    char saveChoice;
+                    cin>>saveChoice;
+                    if(saveChoice=='y'||saveChoice=='Y'){
+                        if(n<50){
+                            residents[n]=combined;
+                            n++;
+                            cout<<"Combined resident saved.\n";
+                        }else cout<<"Resident list full. Cannot save combined.\n";
+                    }
+                }else cout<<"One or both residents not found.\n";
+                break;
+            }
+
+            case 7:{
+                int apt1,apt2;
+                cout<<"Enter Apartment No. of first resident: ";
+                cin>>apt1;
+                cout<<"Enter Apartment No. of second resident: ";
+                cin>>apt2;
+                int idx1=-1,idx2=-1;
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt1) idx1=i;
+                    if(residents[i].apartmentno==apt2) idx2=i;
+                }
+                if(idx1!=-1 && idx2!=-1){
+                    community difference=residents[idx1]-residents[idx2];
+                    cout<<"\nRoom Difference between "<<residents[idx1].residentname
+                        <<" and "<<residents[idx2].residentname<<": "
+                        <<difference.rooms<<" rooms.\n";
+                }else cout<<"One or both residents not found.\n";
+                break;
+            }
+
+            case 8:{
+                int apt;
+                string issue;
+                cout<<"Enter Apartment No. for maintenance request: ";
+                cin>>apt;
+                cin.ignore();
+                cout<<"Enter Maintenance Issue: ";
+                getline(cin,issue);
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt) residents[i].requestMaintenance(issue);
+                }
+                break;
+            }
+
+            case 9:{
+                int apt;
+                string visitor;
+                cout<<"Enter Apartment No. to log visitor: ";
+                cin>>apt;
+                cin.ignore();
+                cout<<"Enter Visitor Name: ";
+                getline(cin,visitor);
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt) residents[i].logVisitor(visitor);
+                }
+                break;
+            }
+
+            case 11:{
+                int apt;
+                cout<<"Enter Apartment No. to add rooms: ";
+                cin>>apt;
+                bool found=false;
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt){
+                        ++residents[i];
+                        found=true;
+                        break;
+                    }
+                }
+                if(!found) cout<<"Resident not found.\n";
+                break;
+            }
+
+            case 12:{
+                int apt;
+                cout<<"Enter Apartment No. to reduce rooms: ";
+                cin>>apt;
+                bool found=false;
+                for(int i=0;i<n;i++){
+                    if(residents[i].apartmentno==apt){
+                        --residents[i];
+                        found=true;
+                        break;
+                    }
+                }
+                if(!found) cout<<"Resident not found.\n";
+                break;
+            }
+
+            case 0: cout<<"Exiting program.\n"; break;
+            default: cout<<"Invalid choice!\n";
+        }
+    }while(choice!=0);
+
+    return 0;
+}
+
+
+

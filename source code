@@ -1,0 +1,318 @@
+#include <iostream>
+using namespace std;
+
+class Resident
+{
+private:
+    string name;
+    int apartmentNumber;
+    string contactInfo;
+    string email;
+
+public:
+    void assignValues()
+    {
+        cout << "\n--- Enter Resident Details ---" << endl;
+        cout << "Enter Resident's Name: ";
+        cin.ignore();
+        getline(cin, name);
+
+        cout << "Enter Apartment Number: ";
+        cin >> apartmentNumber;
+
+        cout << "Enter Contact Info (Phone/Mobile): ";
+        cin.ignore();
+        getline(cin, contactInfo);
+
+        cout << "Enter Email Address: ";
+        getline(cin, email);
+        cout << "Resident details assigned successfully!\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Resident Details ---" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Apartment Number: " << apartmentNumber << endl;
+        cout << "Contact Info: " << contactInfo << endl;
+        cout << "Email: " << email << endl;
+    }
+};
+
+class Staff
+{
+private:
+    string name;
+    string role;
+    string contactInfo;
+    double salary;
+
+public:
+    void assignValues()
+    {
+        cout << "\n--- Enter Staff Details ---" << endl;
+        cout << "Enter Staff Name: ";
+        cin.ignore();
+        getline(cin, name);
+
+        cout << "Enter Role (e.g., Security, Cleaner): ";
+        getline(cin, role);
+
+        cout << "Enter Contact Info (Phone/Mobile): ";
+        getline(cin, contactInfo);
+
+        cout << "Enter Salary: Rs. ";
+        cin >> salary;
+        cout << "Staff details assigned successfully!\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Staff Details ---" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Role: " << role << endl;
+        cout << "Contact Info: " << contactInfo << endl;
+        cout << "Salary: Rs. " << salary << endl;
+    }
+};
+
+class Event
+{
+private:
+    string eventName;
+    string eventDate;
+    string eventTime;
+    string location;
+    string description;
+
+public:
+    void assignValues()
+    {
+        cout << "\n--- Enter Event Details ---" << endl;
+        cout << "Enter Event Name: ";
+        cin.ignore();
+        getline(cin, eventName);
+
+        cout << "Enter Event Date (DD-MM-YYYY): ";
+        getline(cin, eventDate);
+
+        cout << "Enter Event Time (HH:MM AM/PM): ";
+        getline(cin, eventTime);
+
+        cout << "Enter Location: ";
+        getline(cin, location);
+
+        cout << "Enter Description: ";
+        getline(cin, description);
+        cout << "Event details assigned successfully!\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Event Details ---" << endl;
+        cout << "Event Name: " << eventName << endl;
+        cout << "Date: " << eventDate << endl;
+        cout << "Time: " << eventTime << endl;
+        cout << "Location: " << location << endl;
+        cout << "Description: " << description << endl;
+    }
+};
+
+class Complaint
+{
+private:
+    int complaintId;
+    string residentName;
+    string description;
+    string status;
+
+public:
+    void assignValues()
+    {
+        cout << "\n--- Lodge New Complaint ---" << endl;
+        cout << "Enter Complaint ID (e.g., 101): ";
+        cin >> complaintId;
+        cin.ignore();
+
+        cout << "Enter Resident's Name: ";
+        getline(cin, residentName);
+
+        cout << "Enter Complaint Description: ";
+        getline(cin, description);
+
+        status = "Pending";
+        cout << "Complaint lodged successfully! Status: " << status << "\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Complaint Details ---" << endl;
+        cout << "Complaint ID: " << complaintId << endl;
+        cout << "Resident Name: " << residentName << endl;
+        cout << "Description: " << description << endl;
+        cout << "Status: " << status << endl;
+    }
+};
+
+class Payment
+{
+private:
+    int paymentId;
+    string residentName;
+    string billType;
+    double amount;
+    string dueDate;
+    string status;
+
+public:
+    void assignValues()
+    {
+        cout << "\n--- Record New Payment/Bill ---" << endl;
+        cout << "Enter Payment ID (e.g., 201): ";
+        cin >> paymentId;
+        cin.ignore();
+
+        cout << "Enter Resident's Name: ";
+        getline(cin, residentName);
+
+        cout << "Enter Bill Type (e.g., Maintenance, Utility): ";
+        getline(cin, billType);
+
+        cout << "Enter Amount: Rs. ";
+        cin >> amount;
+        cin.ignore();
+
+        cout << "Enter Due Date (DD-MM-YYYY): ";
+        getline(cin, dueDate);
+
+        status = "Pending";
+        cout << "Payment/Bill recorded successfully! Status: " << status << "\n";
+    }
+
+    void display()
+    {
+        cout << "\n--- Payment Details ---" << endl;
+        cout << "Payment ID: " << paymentId << endl;
+        cout << "Resident Name: " << residentName << endl;
+        cout << "Bill Type: " << billType << endl;
+        cout << "Amount: Rs. " << amount << endl;
+        cout << "Due Date: " << dueDate << endl;
+        cout << "Status: " << status << endl;
+    }
+};
+
+int main()
+{
+    Resident residentRecord;
+    Staff staffRecord;
+    Event eventRecord;
+    Complaint complaintRecord;
+    Payment paymentRecord;
+
+    int choice;
+
+    do
+    {
+        cout << "\n====== Simple Community Management System ======" << endl;
+        cout << "1. Manage Resident (Assign/Display One)" << endl;
+        cout << "2. Manage Staff (Assign/Display One)" << endl;
+        cout << "3. Manage Event (Assign/Display One)" << endl;
+        cout << "4. Manage Complaint (Assign/Display One)" << endl;
+        cout << "5. Manage Payment (Assign/Display One)" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "\n--- Resident Options ---" << endl;
+            cout << "1. Assign Resident Details" << endl;
+            cout << "2. Display Resident Details" << endl;
+            cout << "Enter choice: ";
+            int resChoice;
+            cin >> resChoice;
+            if (resChoice == 1) {
+                residentRecord.assignValues();
+            } else if (resChoice == 2) {
+                residentRecord.display();
+            } else {
+                cout << "Invalid resident option!\n";
+            }
+            break;
+
+        case 2:
+            cout << "\n--- Staff Options ---" << endl;
+            cout << "1. Assign Staff Details" << endl;
+            cout << "2. Display Staff Details" << endl;
+            cout << "Enter choice: ";
+            int staffChoice;
+            cin >> staffChoice;
+            if (staffChoice == 1) {
+                staffRecord.assignValues();
+            } else if (staffChoice == 2) {
+                staffRecord.display();
+            } else {
+                cout << "Invalid staff option!\n";
+            }
+            break;
+
+        case 3:
+            cout << "\n--- Event Options ---" << endl;
+            cout << "1. Assign Event Details" << endl;
+            cout << "2. Display Event Details" << endl;
+            cout << "Enter choice: ";
+            int eventChoice;
+            cin >> eventChoice;
+            if (eventChoice == 1) {
+                eventRecord.assignValues();
+            } else if (eventChoice == 2) {
+                eventRecord.display();
+            } else {
+                cout << "Invalid event option!\n";
+            }
+            break;
+
+        case 4:
+            cout << "\n--- Complaint Options ---" << endl;
+            cout << "1. Lodge New Complaint" << endl;
+            cout << "2. Display Complaint Details" << endl;
+            cout << "Enter choice: ";
+            int compChoice;
+            cin >> compChoice;
+            if (compChoice == 1) {
+                complaintRecord.assignValues();
+            } else if (compChoice == 2) {
+                complaintRecord.display();
+            } else {
+                cout << "Invalid complaint option!\n";
+            }
+            break;
+
+        case 5:
+            cout << "\n--- Payment Options ---" << endl;
+            cout << "1. Record New Payment/Bill" << endl;
+            cout << "2. Display Payment Details" << endl;
+            cout << "Enter choice: ";
+            int payChoice;
+            cin >> payChoice;
+            if (payChoice == 1) {
+                paymentRecord.assignValues();
+            } else if (payChoice == 2) {
+                paymentRecord.display();
+            } else {
+                cout << "Invalid payment option!\n";
+            }
+            break;
+
+        case 6:
+            cout << "Exiting program. Thank you!\n";
+            break;
+
+        default:
+            cout << "Invalid choice! Please try again.\n";
+        }
+    } while (choice != 6);
+
+    return 0;
+}

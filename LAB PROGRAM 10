@@ -1,0 +1,233 @@
+#include<iostream>
+#include<string>
+#include<cmath>
+using namespace std;
+
+class community {
+    string complaint, facility;
+    static int totalFeesCollected;
+
+public:
+    string residentname;
+    int apartmentno;
+    string contactno;
+    string email;
+    int rooms;
+
+    community() {
+        residentname="NIL";
+        apartmentno=0;
+        contactno="NIL";
+        email="NIL";
+        rooms=0;
+        complaint="No complaints";
+        facility="None";
+    }
+
+    void addResident(string name,int apt,string contact,string mail,int r) {
+        residentname=name;
+        apartmentno=apt;
+        contactno=contact;
+        email=mail;
+        rooms=r;
+    }
+
+    void displayResident() const {
+        cout<<"Resident Name: "<<residentname<<endl;
+        cout<<"Apartment No: "<<apartmentno<<endl;
+        cout<<"Contact No: "<<contactno<<endl;
+        cout<<"Email: "<<email<<endl;
+        cout<<"Rooms: "<<rooms<<endl;
+        cout<<"Complaint: "<<complaint<<endl;
+        cout<<"Facility: "<<facility<<endl;
+    }
+
+    void bookFacility(string f) { facility=f; }
+
+    void fileComplaint(string c) { complaint=c; }
+
+    void collectFees(int amount) { totalFeesCollected+=amount; }
+
+    static void showTotalFees() {
+        cout<<"Total Fees Collected: "<<totalFeesCollected<<endl;
+    }
+
+    friend void showContact(const community &c);
+
+    community operator+(const community &obj) const {
+        community temp;
+        temp.residentname=residentname+" & "+obj.residentname;
+        temp.apartmentno=0;
+        temp.contactno=(contactno=="NIL"?obj.contactno:
+                       obj.contactno=="NIL"?contactno:
+                       contactno+" | "+obj.contactno);
+        temp.email=(email=="NIL"?obj.email:
+                   obj.email=="NIL"?email:
+                   email+" | "+obj.email);
+        temp.complaint=(complaint=="No complaints"?obj.complaint:
+                       obj.complaint=="No complaints"?complaint:
+                       complaint+" | "+obj.complaint);
+        temp.facility=(facility=="None"?obj.facility:
+                      obj.facility=="None"?facility:
+                      facility+" & "+obj.facility);
+        temp.rooms=rooms+obj.rooms;
+        return temp;
+    }
+
+    community operator-(const community &obj) const {
+        community temp;
+        temp.rooms=abs(rooms-obj.rooms);
+        return temp;
+    }
+
+    community operator++() {
+        ++rooms;
+        return *this;
+    }
+
+    community operator--() {
+        --rooms;
+        if(rooms<0) rooms=0;
+        return *this;
+    }
+};
+
+int community::totalFeesCollected=0;
+
+void showContact(const community &c) {
+    cout<<"Friend Function -> Contact No: "<<c.contactno<<endl;
+}
+
+class worker {
+public:
+    string wname;
+    string role;
+    void setWorker(string n,string r) {
+        wname=n;
+        role=r;
+    }
+    void showWorker() const {
+        cout<<"Worker Name: "<<wname<<endl;
+        cout<<"Role: "<<role<<endl;
+    }
+};
+
+class services {
+public:
+    string serviceName;
+    void setService(string s) { serviceName=s; }
+    void showService() const {
+        cout<<"Service: "<<serviceName<<endl;
+    }
+};
+
+class management:public worker,public services {
+public:
+    void showManagement() const {
+        cout<<"--- Management Info ---"<<endl;
+        showWorker();
+        showService();
+    }
+};
+
+int main() {
+    community c1,c2,c3;
+    int choice;
+    do {
+        cout<<"--- Community Management Menu ---"<<endl;
+        cout<<"1. Add Resident"<<endl;
+        cout<<"2. Display Resident Details"<<endl;
+        cout<<"3. Book Facility"<<endl;
+        cout<<"4. Collect Fees"<<endl;
+        cout<<"5. Show Total Fees"<<endl;
+        cout<<"6. File Complaint"<<endl;
+        cout<<"7. Show Contact (Friend Function)"<<endl;
+        cout<<"8. Combine Residents (Operator+)"<<endl;
+        cout<<"9. Compare Rooms Difference (Operator-)"<<endl;
+        cout<<"10. Show Management (Multiple Inheritance)"<<endl;
+        cout<<"11. Add More Rooms (++ operator)"<<endl;
+        cout<<"12. Reduce Rooms (-- operator)"<<endl;
+        cout<<"0. Exit"<<endl;
+        cout<<"Enter your choice: ";
+        cin>>choice;
+        cin.ignore();
+
+        if(choice==1) {
+            string name,contact,mail;
+            int apt,r;
+            cout<<"Enter Resident Name: ";
+            getline(cin,name);
+            cout<<"Enter Apartment No: ";
+            cin>>apt;
+            cin.ignore();
+            cout<<"Enter Contact No: ";
+            getline(cin,contact);
+            cout<<"Enter Email: ";
+            getline(cin,mail);
+            cout<<"Enter No. of Rooms: ";
+            cin>>r;
+            c1.addResident(name,apt,contact,mail,r);
+        }
+        else if(choice==2) {
+            c1.displayResident();
+        }
+        else if(choice==3) {
+            string f;
+            cout<<"Enter Facility: ";
+            getline(cin,f);
+            c1.bookFacility(f);
+        }
+        else if(choice==4) {
+            int amt;
+            cout<<"Enter Fee Amount: ";
+            cin>>amt;
+            c1.collectFees(amt);
+        }
+        else if(choice==5) {
+            community::showTotalFees();
+        }
+        else if(choice==6) {
+            string comp;
+            cout<<"Enter Complaint: ";
+            getline(cin,comp);
+            c1.fileComplaint(comp);
+        }
+        else if(choice==7) {
+            showContact(c1);
+        }
+        else if(choice==8) {
+            c2.addResident("John",2,"99999","john@mail.com",3);
+            c3=c1+c2;
+            c3.displayResident();
+        }
+        else if(choice==9) {
+            c2.addResident("John",2,"99999","john@mail.com",3);
+            c3=c1-c2;
+            cout<<"Room Difference: "<<c3.rooms<<endl;
+        }
+        else if(choice==10) {
+            management m;
+            string wname,wrole,serv;
+            cout<<"Enter Worker Name: ";
+            getline(cin,wname);
+            cout<<"Enter Worker Role: ";
+            getline(cin,wrole);
+            cout<<"Enter Service Name: ";
+            getline(cin,serv);
+            m.setWorker(wname,wrole);
+            m.setService(serv);
+            m.showManagement();
+        }
+        else if(choice==11) {
+            ++c1;
+            cout<<"Rooms after increment: "<<c1.rooms<<endl;
+        }
+        else if(choice==12) {
+            --c1;
+            cout<<"Rooms after decrement: "<<c1.rooms<<endl;
+        }
+    } while(choice!=0);
+    return 0;
+}
+
+
